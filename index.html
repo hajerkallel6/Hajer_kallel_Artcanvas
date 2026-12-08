@@ -1,38 +1,207 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArtCanvas</title>
+
+    <title>ArtCanvas - Your Creative Space</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
+    <!-- HEADER -->
+    <header class="main-header">
         <h1>🎨 ArtCanvas</h1>
-        <p>Votre espace de créativité</p>
+        <p>Your Creative Space !</p>
     </header>
 
-    <main>
-        <section class="toolbar">
-            <button id="brush">Pinceau</button>
-            <button id="eraser">Gomme</button>
+    <!-- MAIN -->
+    <main class="container">
 
-            <label>Couleur :</label>
-            <input type="color" id="color" value="#7457d5">
+        <!-- TOOLS -->
+        <aside class="tools">
 
-            <label>Taille :</label>
-            <input type="range" id="size" min="1" max="40" value="5">
+            <h2>🖌️ Les outils</h2>
 
-            <button id="clear">Effacer</button>
-            <button id="save">Enregistrer</button>
-        </section>
+            <label for="tool">Outil de dessin</label>
 
+            <select id="tool">
+                <option value="brush">🖌️ Pinceau</option>
+                <option value="eraser">🧽 Gomme</option>
+                <option value="line">📏 Ligne</option>
+                <option value="rectangle">▭ Rectangle</option>
+                <option value="circle">⭕ Cercle</option>
+                <option value="triangle">△ Triangle</option>
+            </select>
+
+            <button id="textBtn">✏️ Ajouter du texte</button>
+
+            <hr>
+
+            <h3>🎨Les Couleurs</h3>
+
+            <label for="color">Couleur du dessin</label>
+
+            <input type="color" id="color" value="#d985a6">
+
+            <div class="Palette :" id="palette">
+
+                <button type="button" style="background:#000000" data-color="#000000"></button>
+                <button type="button" style="background:#ffffff" data-color="#ffffff"></button>
+                <button type="button" style="background:#e88cae" data-color="#e88cae"></button>
+                <button type="button" style="background:#f5a623" data-color="#f5a623"></button>
+                <button type="button" style="background:#f6d365" data-color="#f6d365"></button>
+                <button type="button" style="background:#8bc6ec" data-color="#8bc6ec"></button>
+                <button type="button" style="background:#6a9c89" data-color="#6a9c89"></button>
+                <button type="button" style="background:#a78bfa" data-color="#a78bfa"></button>
+                <button type="button" style="background:#ff6b6b" data-color="#ff6b6b"></button>
+                <button type="button" style="background:#795548" data-color="#795548"></button>
+                <button type="button" style="background:#ffb6c1" data-color="#ffb6c1"></button>
+                <button type="button" style="background:#00bcd4" data-color="#00bcd4"></button>
+                <button type="button" style="background:#808080" data-color="#808080"></button>
+                <button type="button" style="background:#c3e88d" data-color="#c3e88d"></button>
+                <button type="button" style="background:#ff9800" data-color="#ff9800"></button>
+                <button type="button" style="background:#d8bfd8" data-color="#d8bfd8"></button>
+
+            </div>
+
+            <label for="brushSize">Taille du pinceau</label>
+
+            <input type="range" id="brushSize" min="1" max="40" value="5">
+
+            <span id="sizeValue">5 px</span>
+
+            <hr>
+
+            <!-- BACKGROUND -->
+            <h3>🌸 Fond personnalisé</h3>
+
+            <label for="backgroundColor">Couleur du fond</label>
+
+            <input type="color" id="backgroundColor" value="#ffffff">
+
+            <button id="applyBackground">Appliquer le fond</button>
+
+            <button id="whiteBackground">Fond blanc</button>
+
+            <hr>
+
+            <!-- IMAGE IMPORT -->
+            <h3>🖼️ Importation d'images</h3>
+
+            <label for="imageInput">Choisir une image</label>
+
+            <input type="file" id="imageInput" accept="image/*">
+
+            <div class="image-actions">
+
+                <button id="confirmImage" class="primary">
+                    ✓ Valider l'image
+                </button>
+
+                <button id="cancelImage" class="danger">
+                    ✕ Annuler l'image
+                </button>
+
+            </div>
+
+            <p class="small-info">
+                Déplacez, redimensionnez et faites pivoter votre image.
+            </p>
+
+            <hr>
+
+            <!-- ZOOM -->
+            <h3>🔍 Zoom</h3>
+
+            <div class="zoom-controls">
+
+                <button id="zoomOut">−</button>
+
+                <span id="zoomValue">100%</span>
+
+                <button id="zoomIn">+</button>
+
+            </div>
+
+            <button id="resetZoom">Réinitialiser le zoom</button>
+
+            <hr>
+
+            <!-- ACTIONS -->
+            <h3>⚙️ Actions</h3>
+
+            <button id="undoBtn">↩ Annuler</button>
+
+            <button id="redoBtn">↪ Rétablir</button>
+
+            <button id="clearBtn" class="danger">
+                🗑 Effacer le dessin
+            </button>
+
+            <button id="saveBtn" class="primary">
+                💾 Télécharger PNG
+            </button>
+
+            <button id="galleryBtn">
+                🖼️ Ajouter à la galerie
+            </button>
+
+        </aside>
+
+        <!-- CANVAS -->
         <section class="drawing">
-            <canvas id="canvas" width="1000" height="650"></canvas>
+
+            <div class="canvas-header">
+
+                <h2>Mon espace de dessin</h2>
+
+                <p>✨ Donnez vie à votre créativité !</p>
+
+            </div>
+
+            <div class="canvas-wrapper">
+
+                <canvas id="canvas" width="1000" height="650"></canvas>
+
+                <div id="imageEditor"></div>
+
+            </div>
+
+            <p class="hint">
+                Dessinez, créez et amusez-vous ! 🎨
+            </p>
+
         </section>
+
     </main>
 
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallerySection">
+
+        <h2>🖼️ Ma galerie de dessins</h2>
+
+        <p>Retrouvez toutes vos créations enregistrées.</p>
+
+        <div id="gallery" class="gallery">
+
+            <p class="empty-gallery">
+                Aucun dessin enregistré pour le moment.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 ArtCanvas | Made with ❤️ and creativity</p>
+    </footer>
+
     <script src="script.js"></script>
+
 </body>
 </html>
