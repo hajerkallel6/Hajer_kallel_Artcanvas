@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtCanvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎨 ArtCanvas</h1>
+        <p>Votre espace de créativité</p>
+    </header>
+
+    <main>
+        <section class="toolbar">
+            <button id="brush">Pinceau</button>
+            <button id="eraser">Gomme</button>
+
+            <label>Couleur :</label>
+            <input type="color" id="color" value="#7457d5">
+
+            <label>Taille :</label>
+            <input type="range" id="size" min="1" max="40" value="5">
+
+            <button id="clear">Effacer</button>
+            <button id="save">Enregistrer</button>
+        </section>
+
+        <section class="drawing">
+            <canvas id="canvas" width="1000" height="650"></canvas>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
